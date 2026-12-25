@@ -13,9 +13,9 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v4
+      - uses: astral-sh/setup-uv@v5
         with:
-          enable-cache: true
+          enable-cache: false
       - name: Create virtual environment
         run: uv venv --clear --python "${{ matrix.python-version }}"
       - name: Install package and dev dependencies
