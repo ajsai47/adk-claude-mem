@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          enable-cache: true
+      - name: Create virtual environment
+        run: uv venv --clear --python "${{ matrix.python-version }}"
+      - name: Install package and dev dependencies
+        run: uv pip install --python .venv/bin/python -e ".[dev,mcp]"
+      - name: Lint with ruff
+        run: .venv/bin/ruff check src tests
+      - name: Run unit and loopback integration tests
+        run: .venv/bin/pytest -v
+      - name: Build sdist and wheel
+        run: uv build
