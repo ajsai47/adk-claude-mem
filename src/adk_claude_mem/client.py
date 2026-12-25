@@ -73,7 +73,10 @@ class ClaudeMemClient:
 
     def _headers(self, *, has_json_body: bool = False) -> dict[str, str]:
         # Never emit Origin, Referer, or Sec-Fetch-* browser headers.
-        headers: dict[str, str] = {"Accept": "application/json"}
+        headers: dict[str, str] = {
+            "Accept": "application/json",
+            "User-Agent": "claude-mem-adk/0.1.0",
+        }
         if has_json_body:
             headers["Content-Type"] = "application/json"
         if self.token:
